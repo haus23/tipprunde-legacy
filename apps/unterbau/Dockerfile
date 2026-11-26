@@ -6,8 +6,11 @@ COPY . /workspace
 WORKDIR /workspace
 
 RUN pnpm runtime set node 22 -g
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm install --filter=@haus23/tipprunde-unterbau... --frozen-lockfile
+# The build cache gets its own store: mounted over /pnpm/store, it would
+# hide the Node.js runtime that pnpm links from there.
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/cache \
+    pnpm install --filter=@haus23/tipprunde-unterbau... --frozen-lockfile \
+    --store-dir=/pnpm/cache
 RUN pnpm --filter=@haus23/tipprunde-unterbau exec node --version
 
 EXPOSE 26515
