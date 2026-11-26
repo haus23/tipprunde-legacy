@@ -1,5 +1,11 @@
 # unterbau
 
+## 1.1.2
+
+### Patch Changes
+
+- [`35afaad`](https://github.com/haus23/tipprunde-legacy/commit/35afaad9986d9be24233891ad2b35ac9d3f63cec) - Also ignore device reports of Dataprovider and of Google tools that pose as Googlebot's Nexus 5X without naming themselves.
+
 ## 1.1.1
 
 ### Patch Changes

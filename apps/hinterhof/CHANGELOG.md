@@ -1,5 +1,11 @@
 # hinterhof
 
+## 1.2.2
+
+### Patch Changes
+
+- [`d06025d`](https://github.com/haus23/tipprunde-legacy/commit/d06025ddc780dff666e36ec3b106207bfb7e9392) - Group window and screen widths along the layout steps of the new app: 340, 360, 390, 430, 480, 768, 1024, 1280, 1360 and 1536 px. Phones count up to 480 px (xs) instead of 640 px.
+
 ## 1.2.1
 
 ### Patch Changes
