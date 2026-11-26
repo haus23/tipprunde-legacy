@@ -54,7 +54,7 @@ const sections: Section[] = [
         title: 'Handys: Breite im Hochformat',
         value: (d) => `${portraitWidth(d)} px`,
         compare: byNumber,
-        only: (d) => portraitWidth(d) < 640,
+        only: (d) => portraitWidth(d) < 480,
       },
       {
         title: 'Fensterbreite',
@@ -361,8 +361,8 @@ function DevicesView() {
                 value={share((d) => d.input.maxTouchPoints > 0)}
               />
               <KeyFigure
-                label="Fenster unter 640 px"
-                value={share((d) => d.viewport.width < 640)}
+                label="Fenster unter 480 px"
+                value={share((d) => d.viewport.width < 480)}
               />
             </dl>
             {sections.map((section) => (
