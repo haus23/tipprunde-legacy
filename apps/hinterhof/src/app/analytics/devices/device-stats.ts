@@ -113,32 +113,36 @@ export const byNumber = (a: string, b: string) =>
   Number.parseFloat(a) - Number.parseFloat(b);
 
 /**
- * Widths grouped by the Tailwind breakpoints the www app is built with.
- * Below sm the steps follow common phone widths: 320, 360, 375, 390/393.
+ * Width steps along the layout decisions of the new app: the 320 group on
+ * its own, the edges at 360 and 390, then its breakpoints xs (480), md,
+ * lg, xl, the comfortable docking width 1360 and 2xl. Each step runs up to
+ * the next one's lower bound.
  */
-export const widthBuckets = [
-  '< 360 px',
-  '360–374 px',
-  '375–389 px',
-  '390–411 px',
-  '412–639 px',
-  '640–767 px (sm)',
-  '768–1023 px (md)',
-  '1024–1279 px (lg)',
-  '1280–1535 px (xl)',
-  '≥ 1536 px (2xl)',
+const widthSteps = [
+  [0, '< 340 px'],
+  [340, '340–359 px'],
+  [360, '360–389 px'],
+  [390, '390–429 px'],
+  [430, '430–479 px'],
+  [480, '480–767 px (xs)'],
+  [768, '768–1023 px (md)'],
+  [1024, '1024–1279 px (lg)'],
+  [1280, '1280–1359 px (xl)'],
+  [1360, '1360–1535 px'],
+  [1536, '≥ 1536 px (2xl)'],
 ] as const;
 
-export const byWidthBucket = (a: string, b: string) =>
-  widthBuckets.indexOf(a as WidthBucket) -
-  widthBuckets.indexOf(b as WidthBucket);
+type WidthBucket = (typeof widthSteps)[number][1];
 
-type WidthBucket = (typeof widthBuckets)[number];
+const widthBuckets: readonly string[] = widthSteps.map(([, label]) => label);
+
+export const byWidthBucket = (a: string, b: string) =>
+  widthBuckets.indexOf(a) - widthBuckets.indexOf(b);
 
 export function widthBucket(width: number): WidthBucket {
-  const limits = [360, 375, 390, 412, 640, 768, 1024, 1280, 1536];
-  const index = limits.findIndex((limit) => width < limit);
-  return widthBuckets[index === -1 ? limits.length : index];
+  return (
+    widthSteps.findLast(([from]) => width >= from)?.[1] ?? widthSteps[0][1]
+  );
 }
 
 /** CSS width of the device held upright, independent of its orientation. */
