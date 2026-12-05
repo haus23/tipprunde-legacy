@@ -189,7 +189,9 @@ docker build \
 ```
 
 Das Image basiert auf dem pnpm-Image, installiert seine Node.js-Runtime über
-pnpm und startet den TypeScript-Server mit `tsx`. Der Container stellt Port
+pnpm und startet den TypeScript-Server mit `tsx`. Festgelegt ist nur die
+Hauptversion von Node.js, passend zu `.node-version`. Ein Neubau ohne Cache
+(`docker build --no-cache …`) holt deshalb Sicherheits-Updates von Node.js. Der Container stellt Port
 `26515` bereit; die tatsächliche Bindung wird über `PORT` und die
 Container-Konfiguration festgelegt.
 
