@@ -17,6 +17,11 @@ const routerConfig = {
 } satisfies Partial<Config>;
 
 export default defineConfig({
+  build: {
+    // Since Vite 8.4 the chunks every page loads at startup end up in the
+    // entry chunk (about 530 kB). Same code as before, just one file.
+    chunkSizeWarningLimit: 600,
+  },
   define: {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(pkg.version),
   },
