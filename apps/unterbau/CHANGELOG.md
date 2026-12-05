@@ -1,5 +1,11 @@
 # unterbau
 
+## 1.1.3
+
+### Patch Changes
+
+- [`2ab4c6a`](https://github.com/haus23/tipprunde-legacy/commit/2ab4c6ad7126cbd4f17dca273698eda4b7caed9d) - Run on the latest Node.js 26 LTS instead of 22: some firebase-admin dependencies need Node.js 24.12 or newer.
+
 ## 1.1.2
 
 ### Patch Changes
