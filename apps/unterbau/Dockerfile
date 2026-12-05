@@ -1,6 +1,6 @@
 # Same version as packageManager in the root package.json: older pnpm
 # releases fail on newer settings in pnpm-workspace.yaml.
-FROM ghcr.io/pnpm/pnpm:12.23.0
+FROM ghcr.io/pnpm/pnpm:12.26.0
 
 COPY . /workspace
 WORKDIR /workspace
