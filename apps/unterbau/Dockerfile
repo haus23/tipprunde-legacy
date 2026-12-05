@@ -5,7 +5,8 @@ FROM ghcr.io/pnpm/pnpm:12.23.0
 COPY . /workspace
 WORKDIR /workspace
 
-RUN pnpm runtime set node 22 -g
+# Same Node.js version as .node-version in the repository root
+RUN pnpm runtime set node 26.14.0 -g
 # The build cache gets its own store: mounted over /pnpm/store, it would
 # hide the Node.js runtime that pnpm links from there.
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/cache \
