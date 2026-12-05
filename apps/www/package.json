@@ -30,7 +30,7 @@
     "@tailwindcss/vite": "catalog:styling",
     "@tanstack/react-query-devtools": "^5.108.4",
     "@tanstack/react-router-devtools": "^1.167.4",
-    "@tanstack/router-plugin": "^1.169.0",
+    "@tanstack/router-plugin": "^1.170.0",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
     "@vitejs/plugin-react": "catalog:toolchain",
