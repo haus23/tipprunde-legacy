@@ -1,5 +1,11 @@
 # unterbau
 
+## 1.1.4
+
+### Patch Changes
+
+- [`abaf679`](https://github.com/haus23/tipprunde-legacy/commit/abaf6797b339e2a12f3a6d0f654a513f148ef964) - List tsx as a production dependency: it runs the server.
+
 ## 1.1.3
 
 ### Patch Changes
