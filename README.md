@@ -15,6 +15,17 @@ im Projekt `tipprunde`.
 | `packages/model`    | `@haus23/tipprunde-model`     | Gemeinsames Domain-Modell mit den Valibot-Schemas                                                          |
 | `packages/tsconfig` | `@haus23/tipprunde-tsconfig`  | Gemeinsame TypeScript-Konfiguration                                                                        |
 
+Die drei Apps laufen hier:
+
+| App       | Adresse                                              | Hosting                            |
+| --------- | ---------------------------------------------------- | ---------------------------------- |
+| Website   | [www.runde.tips](https://www.runde.tips)             | Cloudflare Pages                   |
+| Hinterhof | [hinterhof.runde.tips](https://hinterhof.runde.tips) | Cloudflare Pages                   |
+| Unterbau  | [unterbau.runde.tips](https://unterbau.runde.tips)   | Docker-Container hinter Cloudflare |
+
+Die `.inventory.yml` neben jeder App trägt sie in ein App-Inventar außerhalb
+dieses Repositorys ein. Build und Laufzeit lesen sie nicht.
+
 Details stehen in den READMEs der einzelnen Pakete.
 
 ## Voraussetzungen
@@ -55,8 +66,10 @@ CACHE_INVALIDATION_ALLOWED_UIDS=test-admin pnpm --filter @haus23/tipprunde-unter
 
 - `main` ist der einzige dauerhafte Branch und wird produktiv ausgeliefert.
 - Änderungen entstehen auf Feature-Branches. Cloudflare Pages baut für jeden
-  gepushten Branch eine Vorschau, für die Website unter
-  `https://<branch>.tipprunde-www.pages.dev/`.
+  gepushten Branch Vorschauen von Website und Hinterhof, unter
+  `https://<branch>.tipprunde-www.pages.dev/` und
+  `https://<branch>.tipprunde-hinterhof.pages.dev/`.
+- Der Unterbau wird nicht automatisch ausgeliefert, sein Image baut der Server.
 - Nach der Prüfung in der Vorschau wird der Feature-Branch nach `main`
   gemergt.
 

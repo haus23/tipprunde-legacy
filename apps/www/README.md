@@ -1,18 +1,32 @@
-# Projekt: @haus23/tipprunde-www
+# @haus23/tipprunde-www
 
-> Haus23 Tipprunde Legacy Frontend
+Öffentliche Website der Haus23 Tipprunde unter
+[www.runde.tips](https://www.runde.tips): Tabelle, Tipps der Spieler und Tipps
+zu den Spielen.
 
-## Release Stopper
+Die Website ist eine React-Anwendung mit TanStack Router und TanStack Query.
+Alle Daten kommen von der API des Unterbaus. Eine Anmeldung gibt es nicht.
 
-- Linting, CSS Sorting, ...
-- Scrollrestauration ?
-- Remove query logs (backend/queries)
-- Performance/A11y/SEO
-  - Need to check all pages (/spieler)
+## Konfiguration
 
-## Future
+| Variable               | Bedeutung                                     |
+| ---------------------- | --------------------------------------------- |
+| `VITE_UNTERBAU_SERVER` | Adresse des Unterbaus                         |
+| `VITE_DEVICE_METRICS`  | `on` baut die Meldung der Gerätedaten mit ein |
 
-...
+## Lokale Entwicklung
+
+Im Wurzelverzeichnis des Repositorys, die Website läuft dann auf Port 5173:
+
+```sh
+pnpm www
+```
+
+## Deployment
+
+Cloudflare Pages baut die Website bei jedem Push: `main` geht in Produktion,
+jeder andere Branch bekommt eine Vorschau unter
+`https://<branch>.tipprunde-www.pages.dev/`.
 
 ## Gerätedaten
 
