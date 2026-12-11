@@ -9,5 +9,4 @@ node_modules
 .env*
 **/.env*
 README.md
-WORKFLOW.md
 docker-compose*.yml
